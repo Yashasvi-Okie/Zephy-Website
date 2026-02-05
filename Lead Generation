@@ -1,0 +1,25 @@
+from agents import Agent, tool
+
+@tool
+def find_creators(platform: str, keyword: str) -> list:
+    return [
+        {
+            "name": "Alex Creator",
+            "platform": "Instagram",
+            "followers": 45000,
+            "email": "alex@creator.com",
+            "link": "instagram.com/alex"
+        }
+    ]
+
+creator_lead_agent = Agent(
+    name="Creator Lead Agent",
+    instructions="""
+    Find creators who:
+    - Have more than 10k followers
+    - Are active in the last 14 days
+    - Sell products or promote brands
+    Return only qualified leads.
+    """,
+    tools=[find_creators],
+)
